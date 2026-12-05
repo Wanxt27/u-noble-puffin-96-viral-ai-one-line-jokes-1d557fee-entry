@@ -32,4 +32,18 @@ if (back.trim().length === 0) throw new Error("entry.txt is only white space");
 if (back.includes("\n") || back.includes("\r")) {
   throw new Error("entry.txt must be a single line");
 }
+// The joke must keep its shape: the setup ("I don't know") and the
+// punchline's three-part list, ending on the twist word.
+if (!back.includes("I don't know")) {
+  throw new Error("entry.txt lost the joke's setup");
+}
+if (!/five paragraphs, three caveats, and total confidence/.test(back)) {
+  throw new Error("entry.txt lost the joke's punchline");
+}
+if (!back.endsWith("to get there.")) {
+  throw new Error("entry.txt must end on the punchline");
+}
+if (Buffer.byteLength(back, "utf8") !== 128) {
+  throw new Error(`entry.txt must be 128 bytes, found ${Buffer.byteLength(back, "utf8")}`);
+}
 console.log(`wrote ${outPath}: ${back.length} characters, ${Buffer.byteLength(back, "utf8")} bytes`);
