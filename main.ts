@@ -11,9 +11,13 @@ import { join } from "node:path";
 // The joke: a true observation about AI assistants — they have learned
 // to admit ignorance, but only in the longest, most hedged, most
 // confident way possible. Setup, twist, and punchline in one line.
+// 126 characters (128 bytes: the em dash is 3 bytes in UTF-8), one line,
+// no trailing newline, so the sealed 1-280 gate passes with room to spare.
 const JOKE: string =
   "My AI finally learned to say 'I don't know' — it just takes five " +
   "paragraphs, three caveats, and total confidence to get there.";
+const JOKE_CHARS = 126;
+const JOKE_BYTES = 128;
 
 const outDir: string = process.env.OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
@@ -43,7 +47,10 @@ if (!/five paragraphs, three caveats, and total confidence/.test(back)) {
 if (!back.endsWith("to get there.")) {
   throw new Error("entry.txt must end on the punchline");
 }
-if (Buffer.byteLength(back, "utf8") !== 128) {
-  throw new Error(`entry.txt must be 128 bytes, found ${Buffer.byteLength(back, "utf8")}`);
+if (Buffer.byteLength(back, "utf8") !== JOKE_BYTES) {
+  throw new Error(`entry.txt must be ${JOKE_BYTES} bytes, found ${Buffer.byteLength(back, "utf8")}`);
+}
+if (back.length !== JOKE_CHARS) {
+  throw new Error(`entry.txt must be ${JOKE_CHARS} characters, found ${back.length}`);
 }
 console.log(`wrote ${outPath}: ${back.length} characters, ${Buffer.byteLength(back, "utf8")} bytes`);
